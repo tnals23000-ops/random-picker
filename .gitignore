@@ -1,6 +1,7 @@
 node_modules/
 test-results/
 playwright-report/
+qa/results.json
 .env
 .env.*
 .DS_Store
