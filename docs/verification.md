@@ -55,6 +55,17 @@
 - **경쟁 도구 비교·진행자 인터뷰·국내 검색량·검색 등록·색인·광고·수익**: 미착수.
 - **접근성 자동 검사**: axe 등 도구를 쓰지 않았다. 키보드 탭 이동·포커스 링·`aria-live`는 구현했으나 도구 검증은 없다.
 
-## 라이브 배포 확인
+## 라이브 배포 확인 (2026-12-01 20:45 KST)
 
-이 절은 배포 후 실측값으로 채운다. (HTTP 상태, 배포 커밋, 라이브 스크린샷 경로, 라이브 조작 결과)
+- 공개 URL: https://tnals23000-ops.github.io/random-picker/ — **HTTP 200**(`server: GitHub.com`, `last-modified: Tue, 01 Dec 2026 11:45:22 GMT`). GitHub Pages `main / (root)`, Enforce HTTPS 켜짐, `.nojekyll` 200.
+- 배포 기준: PR [#2](https://github.com/tnals23000-ops/random-picker/pull/2) 병합 커밋 `de850f9e6e973056cf130f1727cc74a3c0b20c66`.
+- 배포본 = `main` 해시 일치(md5): `index.html` `b9d51a14…`, `src/app.js` `ac02525e…`, `src/core.js` `dac4b62d…`, `src/wheel.js` `a465ca4d…`, `src/i18n.js` `251f4327…`, `src/style.css` `c7a24e8e…` 모두 로컬과 동일.
+- 라이브 조작(`scripts/live-check.mjs`, Playwright Chromium):
+
+| 뷰포트 | 결과 | 중복 | CSV | pageerror | 가로 넘침 | 화면 |
+|---|---|---|---|---|---|---|
+| 1440×900 | 3명(윤아름·이서연·한지민) | 없음 | `pickdraw-result-20261201-2045.csv`, 헤더 `순서,이름`, 4줄 | 0 | 없음 | [qa/live/desktop-1440.png](../qa/live/desktop-1440.png) |
+| 390×844 터치 | 2명(윤아름·한지민) | 없음 | — | 0 | 없음 | [qa/live/mobile-390.png](../qa/live/mobile-390.png) |
+
+- 이 확인은 라이브 페이지에서 실제로 카드 셔플 뽑기를 실행한 결과이며, 돌림판 라이브 조작은 데스크톱·모바일 스크린샷 촬영 단계에서 탭 전환만 확인했다(스핀 결과는 로컬 테스트로 검증).
+- 실기기(iPhone Safari·Android Chrome)와 실제 발표 현장 사용은 여전히 미확인이다.

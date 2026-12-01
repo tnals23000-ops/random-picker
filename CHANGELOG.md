@@ -16,4 +16,4 @@
 - **언어·글꼴**: 기본 한국어 `lang="ko"`, 우측 상단 `English` 토글(제목·placeholder·동적 라벨 포함), 헬베티카 계열 단일 서체, `tabular-nums`, 한국어 `keep-all`.
 - **보안·개인정보**: 이름은 `textContent`로만 렌더, CSP `default-src 'self'; connect-src 'none'`, 외부 폰트·분석·서버 없음, localStorage 미사용, `noindex,nofollow` 프리뷰.
 - **검증**: 단위 25/25, Chromium 데스크톱 1440×900·모바일 390×844 터치 40/40(pageerror 0건). 상세는 [docs/verification.md](docs/verification.md).
-- **배포**: GitHub Pages `main / (root)`, `.nojekyll`. 라이브 URL·배포 커밋·스크린샷은 verification.md의 라이브 절에 기록.
+- **배포**: GitHub Pages `main / (root)`, `.nojekyll`. 라이브 URL https://tnals23000-ops.github.io/random-picker/ — 2026-12-01 20:45 KST HTTP 200, 배포본 해시가 `main`(`de850f9`)과 일치, 1440·390 라이브 조작 pageerror 0. 스크린샷 `qa/live/`.
