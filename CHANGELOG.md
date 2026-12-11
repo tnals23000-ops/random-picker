@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 0.1.1 · 2026-12-11 · 애드센스 준비: CSP 광고 호스트 허용 · 푸터 "광고 없음" 표기 정비
+
+- Issue [#5](https://github.com/tnals23000-ops/random-picker/issues/5) / 운영 `HUB-04`. 애드센스 신청 전 허브 사본(`https://handyfultools.com/random-picker/`)에서 광고가 막히지 않게 한다.
+- **CSP**: `script-src`·`img-src`·`connect-src`에 애드센스·더블클릭·광고 품질(`ep1/ep2.adtrafficquality.google`) 호스트를 덧붙이고, 없던 **`frame-src`**를 `object-src` 앞에 신설했다. `'unsafe-inline'`은 넣지 않았고 `object-src`·`base-uri`·`form-action 'none'`은 그대로다. 애드센스 코드(`pub-...`)는 아직 없어 광고는 실제로 붙지 않는다.
+- **문구**: 푸터의 `Preview · 기능 검증용 미리보기 · No ads / 광고 없음`을 `Preview · 기능 검증용 미리보기`로 줄이고, 영어 사전(`src/i18n.js` `footerPreview`)의 `No ads`도 뺐다. 무료 운영을 위한 Google 광고 게재 가능성은 허브 `/privacy/` §2와 홈 FAQ가 안내한다.
+- 동작 변경 없음: 명단 처리·추첨·내보내기 코드는 손대지 않았다.
+
+
 ## 0.1.0 · 2026-12-01 · MVP: 카드 셔플·돌림판 이중 연출, N명 추첨·발표 순서, 내보내기
 
 - S003-E001 / 이슈 [#1](https://github.com/tnals23000-ops/random-picker/issues/1). 브랜치 `pickle/s003-mvp`.
