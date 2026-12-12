@@ -86,9 +86,9 @@ export const MESSAGES = {
     footerContact: '문제 알려주기 (개인 명단은 첨부하지 마세요)',
   },
   en: {
-    title: 'Pickdraw — pick names and announce an order',
+    title: 'PickDraw — random name picker and running order',
     description:
-      'Paste a list and draw several names without repeats by card shuffle or wheel, or set a full announcement order. Names stay in your browser.',
+      'Paste a list of names, draw winners without repeats, or shuffle everyone into a running order — card shuffle or spinning wheel, right in the browser. Names stay in your browser.',
     edition: 'NAME DRAWER · PICKDRAW',
     langBtn: '한국어',
     eyebrow: 'Paste the list. That is the setup.',
