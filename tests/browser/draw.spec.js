@@ -172,3 +172,18 @@ test('모바일·데스크톱 모두 가로 넘침이 없다', async ({ page }) 
   }));
   expect(overflow.scroll).toBeLessThanOrEqual(overflow.inner + 1);
 });
+
+test('?lang=en으로 들어오면 영어로 열리고 주소·제목·설명·hreflang이 맞춰진다', async ({ page }) => {
+  await page.goto('/?lang=en');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('h1')).toHaveText('Pick names. Right now.');
+  await expect(page).toHaveTitle(/random name picker/);
+  expect(await page.locator('meta[name="description"]').getAttribute('content')).toContain('running order');
+  expect(new URL(page.url()).searchParams.get('lang')).toBe('en');
+  await page.click('#language');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
+  await expect(page).toHaveTitle(/뽑기판/);
+  expect(await page.locator('meta[name="description"]').getAttribute('content')).toContain('중복 없이');
+  expect(new URL(page.url()).searchParams.get('lang')).toBeNull();
+  await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', 'https://handyfultools.com/random-picker/?lang=en');
+});

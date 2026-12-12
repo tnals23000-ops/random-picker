@@ -19,7 +19,7 @@ const $ = (id) => document.getElementById(id);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const state = {
-  lang: 'ko',
+  lang: new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ko',
   tab: 'cards',
   mode: 'draw',
   names: [],
@@ -98,6 +98,13 @@ function applyStatic() {
   document.documentElement.lang = state.lang;
   document.title = tt('title');
   document.querySelector('meta[name="description"]')?.setAttribute('content', tt('description'));
+  // Keep ?lang=en shareable: hreflang points at it, and a shared link should open in English.
+  try {
+    const address = new URL(location.href);
+    if (state.lang === 'en') address.searchParams.set('lang', 'en');
+    else address.searchParams.delete('lang');
+    history.replaceState(null, '', address.pathname + (address.search || '') + address.hash);
+  } catch { /* ignore */ }
   document.querySelectorAll('[data-i18n]').forEach((node) => {
     node.textContent = tt(node.dataset.i18n);
   });

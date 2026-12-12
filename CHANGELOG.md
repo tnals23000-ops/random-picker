@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 0.2.0 · 2026-12-12 · 영문 SEO·공유 미리보기 — 영문 제목·설명, JSON-LD, hreflang, og:image, ?lang=en
+
+- 운영 `HUB-08`(저관여웹 SEO 보강) 중 S003 몫. 그동안 이 페이지는 한국어 제목·설명만 있어 영어권 검색 결과·공유 카드에 `뽑기판 — 이름 넣고 바로 뽑기·발표 순서`가 그대로 나왔다.
+- **정적 메타**: `<title>` = `PickDraw — random name picker and running order`, `<meta name="description">` = 영어 한 문장. 한국어 문구는 `src/i18n.js`의 `ko.title`/`ko.description`에 그대로 남아 있어 언어를 고르면 되돌아온다. 영어 사전의 제목도 `Pickdraw — pick names and announce an order`에서 `PickDraw — random name picker and running order`로 브랜드 표기를 맞췄다.
+- **공유 미리보기**: `og:type`/`site_name`/`title`/`description`/`url`/`image`(+width·height·alt)/`locale`, `twitter:card=summary_large_image`. 이미지는 허브 `https://handyfultools.com/assets/og-random-picker.jpg`(1200×630).
+- **구조화 데이터**: `SoftwareApplication` JSON-LD(`applicationCategory: UtilitiesApplication`, `offers` 0 USD, `inLanguage: [en, ko]`, `alternateName: 뽑기판`).
+- **hreflang**: `en` → `?lang=en`, `ko`/`x-default` → 기본 URL.
+- **동작**: 첫 언어를 주소의 `lang`에서 읽고(`?lang=en`이면 영어), 언어를 바꾸면 `history.replaceState`로 주소의 `lang`도 따라가게 했다. 다른 쿼리 파라미터는 보존한다.
+- **테스트**: `tests/browser/draw.spec.js`에 `?lang=en` 진입·토글·제목/설명/hreflang·주소 파라미터 케이스 추가. 이 환경에는 node가 없어 `npm test`, `npm run test:browser`를 돌리지 못했고 구문 검사만 통과했다. 라이브 확인은 배포 뒤 채운다.
+- 동작 변경 없음: 명단 처리·추첨·셔플·내보내기 코드는 손대지 않았다.
+
 ## 0.1.1 · 2026-12-11 · 애드센스 준비: CSP 광고 호스트 허용 · 푸터 "광고 없음" 표기 정비
 
 - Issue [#5](https://github.com/tnals23000-ops/random-picker/issues/5) / 운영 `HUB-04`. 애드센스 신청 전 허브 사본(`https://handyfultools.com/random-picker/`)에서 광고가 막히지 않게 한다.
